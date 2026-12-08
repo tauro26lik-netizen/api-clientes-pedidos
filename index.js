@@ -1,18 +1,21 @@
-
 import express from 'express';
 import cors from "cors";
 import { PORT } from './config/config.js';
 import { sequelize } from "./db/conexion.js";
 
-import { FrutasModel } from './models/FrutasModel.js';
+import { ClienteModel } from './models/ClienteModel.js';
+import { PedidoModel } from './models/PedidoModel.js';
+import './models/relaciones.js';
+import clienteRouter from './router/ClienteRouter.js';
+import pedidoRouter from './router/PedidoRouter.js';
 
 const _PORT = PORT || 3000;
 const app = express();
 app.use(express.json());
 app.use(cors());
 
-//app.use('/api', rotuerTypeUsers);
-
+app.use('/api', clienteRouter);
+app.use('/api', pedidoRouter);
 
 const main = async () => {
     try {
@@ -27,4 +30,3 @@ const main = async () => {
     }
 }
 main();
-
